@@ -1,3 +1,4 @@
+// frontend/src/Components/Onboardingform.jsx
 import React, { useState } from "react";
 import axios from "axios";
 import MapPicker from "./MapPicker";
@@ -14,7 +15,6 @@ const initialState = {
   message: "",
   location: { lat: null, lng: null }, // NEW
 };
-
 
 export default function OnboardingForm() {
   const [formData, setFormData] = useState(initialState);
@@ -60,6 +60,15 @@ export default function OnboardingForm() {
       setError("Message/Comments cannot be empty.");
       return false;
     }
+    // require location
+    if (
+      !formData.location ||
+      !formData.location.lat ||
+      !formData.location.lng
+    ) {
+      setError("Please select a preferred location on the map.");
+      return false;
+    }
     return true;
   };
 
@@ -89,8 +98,12 @@ export default function OnboardingForm() {
         onSubmit={handleSubmit}
         className="bg-white/5 border border-violet-400 backdrop-blur-md rounded-2xl p-8 w-full max-w-2xl mx-auto shadow-lg text-white"
       >
-        <h2 className="text-3xl font-bold text-center mb-2">Customer Onboarding</h2>
-        <p className="text-center text-sm text-violet-200 mb-8">Fill out the form to get started</p>
+        <h2 className="text-3xl font-bold text-center mb-2">
+          Customer Onboarding
+        </h2>
+        <p className="text-center text-sm text-violet-200 mb-8">
+          Fill out the form to get started
+        </p>
 
         {error && <p className="text-red-400 text-center mb-4">{error}</p>}
 
@@ -103,7 +116,9 @@ export default function OnboardingForm() {
             { label: "Budget Range", name: "budget", icon: "💰" },
           ].map((field) => (
             <div key={field.name}>
-              <label className="block text-sm mb-1 text-violet-200">{field.label}</label>
+              <label className="block text-sm mb-1 text-violet-200">
+                {field.label}
+              </label>
               <div className="relative">
                 <input
                   type="text"
@@ -114,13 +129,17 @@ export default function OnboardingForm() {
                   placeholder={field.label}
                   required
                 />
-                <span className="absolute left-0 top-2 text-violet-300 text-sm">{field.icon}</span>
+                <span className="absolute left-0 top-2 text-violet-300 text-sm">
+                  {field.icon}
+                </span>
               </div>
             </div>
           ))}
 
           <div className="md:col-span-2">
-            <label className="block text-sm mb-1 text-violet-200">Type of Property</label>
+            <label className="block text-sm mb-1 text-violet-200">
+              Type of Property
+            </label>
             <select
               name="propertyType"
               value={formData.propertyType}
@@ -138,7 +157,9 @@ export default function OnboardingForm() {
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-sm mb-1 text-violet-200">Message / Comments</label>
+            <label className="block text-sm mb-1 text-violet-200">
+              Message / Comments
+            </label>
             <textarea
               name="message"
               value={formData.message}
@@ -149,21 +170,23 @@ export default function OnboardingForm() {
             />
           </div>
         </div>
-<div className="md:col-span-2 mt-6">
-  <label className="block text-sm mb-1 text-violet-200">
-    Preferred Location (Click on map)
-  </label>
-  <MapPicker
-    onLocationSelect={(loc) =>
-      setFormData((prev) => ({ ...prev, location: loc }))
-    }
-  />
-  {formData.location.lat && (
-    <p className="text-violet-300 text-xs mt-2">
-      Selected: {formData.location.lat.toFixed(4)}, {formData.location.lng.toFixed(4)}
-    </p>
-  )}
-</div>
+
+        <div className="md:col-span-2 mt-6">
+          <label className="block text-sm mb-1 text-violet-200">
+            Preferred Location (Click on map)
+          </label>
+          <MapPicker
+            onLocationSelect={(loc) =>
+              setFormData((prev) => ({ ...prev, location: loc }))
+            }
+          />
+          {formData.location.lat && (
+            <p className="text-violet-300 text-xs mt-2">
+              Selected: {formData.location.lat.toFixed(4)},{" "}
+              {formData.location.lng.toFixed(4)}
+            </p>
+          )}
+        </div>
 
         <button
           type="submit"
@@ -172,7 +195,9 @@ export default function OnboardingForm() {
           Submit
         </button>
 
-        {success && <p className="text-green-400 text-center mt-4">{success}</p>}
+        {success && (
+          <p className="text-green-400 text-center mt-4">{success}</p>
+        )}
       </form>
 
       {/* Thank You Modal */}
